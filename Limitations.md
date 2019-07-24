@@ -38,6 +38,8 @@ VarClang currently supports the following syntaxes:
 
 If it sees a more complicated expression, such as one involving `&&` or `||`, the method `Preprocessor::TryParsePresenceCondition` will return `nullptr` and the `#if` directive will be evaluated the way that clang normally does.
 
+`TryParsePresenceCondition` needs to be updated so that it can parse more complicated (but still Boolean) expressions such as `#if defined(A) && !defined(B)` and not return `nullptr`.
+
 # `#elif` Directives
 
 Analysis of `#elif` directives has not been implemented. TypeChef implements this by encoding `#elif`s as nested `#if`s.
