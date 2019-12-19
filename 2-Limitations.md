@@ -44,16 +44,6 @@ If it sees a more complicated expression, such as one involving `&&` or `||`, th
 
 Analysis of `#elif` directives has not been implemented. TypeChef implements this by encoding `#elif`s as nested `#if`s.
 
-# Conditional Macros
-
-VarClang does not keep track of the context in which a macro is defined. Furthermore, when a macro is expanded, the expanded tokens are assigned *only* the presence condition of the expansion site. Ideally, the presence condition of the macro definition should be combined in a conjuction with the presence condition of the expansion site. We should also eventually be able to handle multiple definitions of the same macro name by expanding the macro multiple times and assigning the expanded tokens the correct presence conditions.
-
-To fully implement conditional macros, the macro table will have to be modified to work as decribed in [this](http://www.cs.cmu.edu/~ckaestne/pdf/vamos11.pdf) paper.
-
-Conditional macros are also likely to introduce undisciplined annotations.
-
-See issues #48 and #55 for more information.
-
 # Implement More Analyses
 
 Currently, 2 analyses are implemented: a check for repeated declarations and a check for missing declarations.
